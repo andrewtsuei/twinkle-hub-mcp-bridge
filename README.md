@@ -80,8 +80,11 @@ The source manifest intentionally has no Site ID. ChatGPT assigns one when it cr
 
 ### 3. Configure your API key
 
-1. Open the newly created Site in its management or editor view.
-2. Open **Settings → Environment Variables** (or **Secrets**, depending on the interface).
+1. Open the newly created Site. Click its name in the top-left corner and select **Settings**.
+
+   <img src="docs/images/site-settings-menu.webp" alt="Site dropdown menu with the Settings option" width="280">
+
+2. In **Settings**, scroll to **Environment variables** (or **Secrets**, depending on the interface). Confirm that Sharing is set to **Only visible to you**.
 3. Select **Add variable** and enter the following:
 
 | Field | Value |
@@ -90,13 +93,13 @@ The source manifest intentionally has no Site ID. ChatGPT assigns one when it cr
 | Value | Your Twinkle Hub API key |
 | Secret | Enabled |
 
-4. Enable **Secret** and save or apply the setting. If the interface saves automatically, confirm the variable is listed as a Secret.
-5. Return to the ChatGPT conversation and ask it to redeploy the Site so the runtime receives the new setting.
+4. Enable **Secret** and save or apply the setting. If the interface saves automatically, confirm the variable is listed as a Secret. A saved Secret is shown with **Replace secret** instead of its value.
 
-```mermaid
-flowchart LR
-  A[Site editor] --> B[Settings] --> C[Environment Variables] --> D[Add variable] --> E[Enable Secret] --> F[Apply and redeploy]
-```
+   <img src="docs/images/site-environment-variables.webp" alt="Site settings showing private sharing, the Add variable button, TWINKLE_HUB_API_KEY and the enabled Secret toggle" width="900">
+
+5. Return to the ChatGPT conversation and ask it to redeploy the Site so the runtime receives the new setting. Reopen the Site to confirm that the API key is reported as configured.
+
+   The configured status does not confirm upstream authentication. Run the connection test in Step 4.
 
 Copy and paste this prompt after entering the key:
 
@@ -236,8 +239,11 @@ API Key 將由我自行設定為 TWINKLE_HUB_API_KEY Secret。
 
 ### 3. 設定 API Key
 
-1. 開啟新 Site 的編輯／管理畫面。
-2. 進入 **Settings → Environment Variables**（或 Secrets）。
+1. 開啟新建立的 Site，點選左上角的 Site 名稱，選擇 **Settings**。
+
+   <img src="docs/images/site-settings-menu.webp" alt="Site 左上角下拉選單中的 Settings 選項" width="280">
+
+2. 在 **Settings** 中往下找到 **Environment variables**（或 Secrets），並確認 Sharing 為 **Only visible to you**（僅自己可見）。
 3. 選擇 **Add variable**，填入以下資訊：
 
 | 欄位 | 填入內容 |
@@ -246,8 +252,13 @@ API Key 將由我自行設定為 TWINKLE_HUB_API_KEY Secret。
 | Value | 你自己的 Twinkle Hub API Key |
 | Secret | 開啟 |
 
-4. 開啟 Secret，再儲存或套用；若介面自動儲存，確認該變數已列出且標示為 Secret。
-5. 回到 ChatGPT 對話，貼上以下 Prompt 重新部署，使金鑰設定生效。
+4. 開啟 **Secret**，再儲存或套用；若介面自動儲存，確認該變數已列出且標示為 Secret。儲存後 Value 會顯示 **Replace secret**，而不是金鑰本身。
+
+   <img src="docs/images/site-environment-variables.webp" alt="Site 設定頁面顯示私人分享、Add variable 按鈕、TWINKLE_HUB_API_KEY 及開啟的 Secret 開關" width="900">
+
+5. 回到 ChatGPT 對話，貼上以下 Prompt 重新部署，使金鑰設定生效。重新開啟 Site，確認畫面顯示「API Key：已設定」。
+
+   「已設定」不代表已通過 Twinkle Hub 認證，仍須執行下一節的連線測試。
 
 ```text
 我已在 Site Settings 設定 TWINKLE_HUB_API_KEY，
@@ -257,7 +268,7 @@ API Key 將由我自行設定為 TWINKLE_HUB_API_KEY Secret。
 先確認認證成功，不要執行資料查詢。
 ```
 
-請勿將真實 API Key 貼到 ChatGPT 對話、GitHub、原始碼或截圖。畫面導覽可參考[設定流程圖](#3-configure-your-api-key)。
+請勿將真實 API Key 貼到 ChatGPT 對話、GitHub、原始碼或截圖。
 
 ### 4. 啟用 Plugin 並驗證
 
