@@ -1,0 +1,16 @@
+{
+  "name": "twinkle-hub-mcp-bridge",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "test": "node --test"
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Unofficial single-user MCP bridge for Twinkle Hub on ChatGPT Sites",
+  "engines": {
+    "node": ">=22"
+  }
+}

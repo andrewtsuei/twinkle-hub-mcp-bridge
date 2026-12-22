@@ -1,0 +1,12 @@
+dist/
+site.tar.gz
+node_modules/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+*.log
+*.tar.gz
+*.zip
