@@ -105,18 +105,7 @@ The source manifest intentionally has no Site ID. ChatGPT assigns one when it cr
 
    <img src="docs/images/site-environment-variables.webp" alt="Site settings showing private sharing, the Add variable button, TWINKLE_HUB_API_KEY and the enabled Secret toggle" width="900">
 
-5. Return to the ChatGPT conversation and ask it to redeploy the Site so the runtime receives the new setting. Reopen the Site to confirm that the API key is reported as configured.
-
-   The configured status does not confirm upstream authentication. Run the connection test in Step 4.
-
-**Prompt 2 — Redeploy after setting the Secret:** Copy and paste this prompt after entering the key.
-
-```text
-I have configured TWINKLE_HUB_API_KEY as a Secret in my Site.
-Redeploy the existing source version of this private Site.
-Do not reveal the key. Help me connect its MCP plugin and run
-connection_status to check authentication without a data query.
-```
+5. Reopen or refresh the published Site to check whether the API key is reported as configured. Then run the connection test in Step 4. In the original installation test, saving the Secret was sufficient; no additional deployment was needed.
 
 Never paste your actual API key into a ChatGPT conversation, source code, GitHub, or a screenshot.
 
@@ -128,11 +117,12 @@ Sites generates a private plugin when a Site with the MCP capability is publishe
 2. Select your Twinkle Hub Bridge and choose **Install** or **Connect**, if offered.
 3. If its tools do not appear, ask ChatGPT to help connect the plugin or start a new conversation.
 
-**Prompt 3 — Verify the connection separately:** Ask ChatGPT:
+**Prompt 2 — Verify the connection after setting the Secret:** Ask ChatGPT:
 
 ```text
+I have configured TWINKLE_HUB_API_KEY as a Secret in Site Settings.
 Use my Twinkle Hub Bridge to run connection_status.
-Do not run a data query yet.
+Do not reveal the key or run a data query.
 ```
 
 Expected response:
@@ -141,7 +131,7 @@ Expected response:
 Authenticated Twinkle Hub MCP initialization succeeded.
 ```
 
-The Site's landing page only indicates whether the key has been configured. The connection test verifies that Twinkle Hub authentication succeeds.
+The Site's landing page only indicates whether the key has been configured. The connection test verifies that Twinkle Hub authentication succeeds. If it succeeds, no redeployment is necessary. If the runtime still reports a missing Secret after you confirm the saved setting, publish/redeploy the existing private Site without changing its source, then retry. Secret changes may require publishing depending on the hosting configuration; see [OpenAI's Sites documentation](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites).
 
 ### 5. Start querying
 
@@ -271,19 +261,7 @@ https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/raw/refs/heads/main/downlo
 
    <img src="docs/images/site-environment-variables.webp" alt="Site 設定頁面顯示私人分享、Add variable 按鈕、TWINKLE_HUB_API_KEY 及開啟的 Secret 開關" width="900">
 
-5. 回到 ChatGPT 對話，貼上以下 Prompt 重新部署，使金鑰設定生效。重新開啟 Site，確認畫面顯示「API Key：已設定」。
-
-   「已設定」不代表已通過 Twinkle Hub 認證，仍須執行下一節的連線測試。
-
-**Prompt 2：設定 Secret 後重新部署**
-
-```text
-我已在 Site Settings 設定 TWINKLE_HUB_API_KEY，
-並開啟 Secret。請重新部署此私人 Site 的既有版本，
-不要顯示我的 API Key。
-請協助連接 Site 自動產生的 Plugin，並執行 connection_status，
-先確認認證成功，不要執行資料查詢。
-```
+5. 重新開啟或重新整理已部署的 Site，確認畫面顯示「API Key：已設定」，再執行下一節的連線測試。原始安裝實測中，儲存 Secret 後即可使用，無須再次部署。
 
 請勿將真實 API Key 貼到 ChatGPT 對話、GitHub、原始碼或截圖。
 
@@ -291,11 +269,12 @@ https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/raw/refs/heads/main/downlo
 
 1. Site 部署後會產生私人 Plugin。若未自動連接，請至 **Plugins → Personal → Created by you**，選擇 Twinkle Hub Bridge 並按 Install / Connect（若有顯示）。
 2. 若工具未出現，請 ChatGPT 協助連接，或開啟新對話。
-3. **Prompt 3：單獨驗證 Plugin 連線** — 若需再次驗證連線，請貼上以下 Prompt：
+3. **Prompt 2：設定 Secret 後驗證 Plugin 連線** — 貼上以下 Prompt：
 
 ```text
+我已在 Site Settings 設定 TWINKLE_HUB_API_KEY 為 Secret。
 請使用我的 Twinkle Hub Bridge 執行 connection_status，
-先確認認證成功，不要執行資料查詢。
+不要顯示金鑰，也不要執行資料查詢。
 ```
 
 預期回覆：
@@ -303,6 +282,8 @@ https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/raw/refs/heads/main/downlo
 ```text
 Authenticated Twinkle Hub MCP initialization succeeded.
 ```
+
+認證成功就可以直接開始使用，不需要重新部署。如果已確認 Secret 儲存成功，但執行環境仍回報金鑰尚未設定，再重新發布既有的私人 Site（無須修改原始碼），然後重試。不同 Hosting 環境對 Secret 變更的生效方式可能不同，詳見 [OpenAI Sites 官方說明](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites)。
 
 ### 5. 開始查詢
 
