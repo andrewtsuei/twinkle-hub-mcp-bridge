@@ -57,7 +57,7 @@ Choose an installation method:
 
 The dedicated ZIP includes the Worker, hosting manifest, build and test scripts, optional Skill, MIT license and installation instructions. It excludes screenshots, credentials and Site identity.
 
-**Prompt 1 — Install and deploy:**
+**Installation Prompt — Copy once and continue in the same conversation:**
 
 ```text
 Create and deploy a new private ChatGPT Site named Twinkle Hub Bridge.
@@ -75,7 +75,16 @@ and npm run validate before deploying.
 
 Use TWINKLE_HUB_API_KEY as a server-side runtime Secret.
 Do not ask me to paste the key into the conversation or put it in code.
-After deployment, help me connect the Site-generated MCP plugin.
+After the first deployment, help me connect the Site-generated MCP plugin.
+Show me how to add TWINKLE_HUB_API_KEY in Site Settings, then stop and
+wait for me to confirm that the Secret is configured.
+
+When I reply "Done" or "I've set the key", in this same conversation,
+republish the existing private Site without modifying its source or creating
+another Site. Wait until deployment succeeds, then run connection_status
+using that Site's Twinkle Hub Bridge plugin. Do not display the key or run
+a data query. If the Secret is still unavailable, wait briefly and retry
+the connection test. Report whether authentication succeeded.
 
 Public repository:
 https://github.com/andrewtsuei/twinkle-hub-mcp-bridge
@@ -105,7 +114,7 @@ The source manifest intentionally has no Site ID. ChatGPT assigns one when it cr
 
    <img src="docs/images/site-environment-variables.webp" alt="Site settings showing private sharing, the Add variable button, TWINKLE_HUB_API_KEY and the enabled Secret toggle" width="900">
 
-5. Return to the conversation and follow Step 4 to republish the existing private Site with the new Secret and verify authentication. In a controlled ZIP installation test, the new Secret was not available to the runtime until the Site was republished.
+5. Return to the **same ChatGPT conversation** and simply say **“Done”** (or “I've set the key”). The installation prompt already instructs ChatGPT to republish the existing Site and test authentication. In a controlled ZIP installation test, the new Secret was not available to the runtime until the Site was republished.
 
 Never paste your actual API key into a ChatGPT conversation, source code, GitHub, or a screenshot.
 
@@ -117,14 +126,7 @@ Sites generates a private plugin when a Site with the MCP capability is publishe
 2. Select your Twinkle Hub Bridge and choose **Install** or **Connect**, if offered.
 3. If its tools do not appear, ask ChatGPT to help connect the plugin or start a new conversation.
 
-**Prompt 2 — Republish and verify after setting the Secret:** Ask ChatGPT:
-
-```text
-I have configured TWINKLE_HUB_API_KEY as a Secret in Site Settings.
-Republish the existing private Site without modifying its source.
-After deployment completes, use its Twinkle Hub Bridge plugin to run
-connection_status. Do not reveal the key or run a data query.
-```
+After you reply **“Done”** in Step 3, ChatGPT should continue the installation automatically in the same conversation. You do not need to copy another installation prompt.
 
 Expected response:
 
@@ -216,7 +218,7 @@ Twinkle Hub MCP Bridge 讓你直接在 ChatGPT 裡查詢台灣政府開放資料
 - **方式 A：從公開 GitHub Repository 安裝** — 開啟 ChatGPT 新對話，直接貼上以下安裝 Prompt。ChatGPT 需能取得完整原始碼，例如透過已連接的 GitHub Plugin。未安裝 GitHub Plugin 時，也可先嘗試直接透過 URL 取得，但此部署方式尚未驗證；若無法取得完整原始碼，請改用方式 B。
 - **方式 B：從 ZIP 安裝（不需要 GitHub 帳號或 Plugin）** — [下載專用安裝 ZIP](https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/raw/refs/heads/main/downloads/twinkle-hub-mcp-bridge-v0.1.0-install.zip)，上傳至 ChatGPT 新對話並貼上同一段 Prompt。請 ChatGPT 優先使用附件中的原始碼，不要重新從 GitHub 取得。如果介面無法讀取 ZIP，請解壓縮後提供原始目錄結構。
 
-**Prompt 1：安裝與部署**
+**Installation Prompt：只需複製一次，在同一個對話繼續**
 
 ```text
 透過 ChatGPT Sites 建立並部署一個全新的私人 Site，
@@ -235,6 +237,14 @@ Twinkle Hub MCP Bridge 讓你直接在 ChatGPT 裡查詢台灣政府開放資料
 
 API Key 將由我自行設定為 TWINKLE_HUB_API_KEY Secret。
 請勿要求我把金鑰貼到對話或寫入原始碼。
+第一次部署完成後，請引導我在 Site Settings 設定 Secret，
+然後暫停並等待我確認，不要提前重新部署。
+
+當我在同一個對話中回覆「設定好了」或「金鑰已設定」時，
+請重新發布既有私人 Site，不要修改原始碼或建立另一個 Site。
+部署完成後，使用該 Site 的 Twinkle Hub Bridge Plugin 執行
+connection_status，不要顯示金鑰，也不要執行資料查詢。
+若暫時無法取得 Secret，請稍候再重試連線，並告知認證結果。
 
 公開 GitHub Repository：
 https://github.com/andrewtsuei/twinkle-hub-mcp-bridge
@@ -262,7 +272,7 @@ https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/raw/refs/heads/main/downlo
 
    <img src="docs/images/site-environment-variables.webp" alt="Site 設定頁面顯示私人分享、Add variable 按鈕、TWINKLE_HUB_API_KEY 及開啟的 Secret 開關" width="900">
 
-5. 回到 ChatGPT 對話，依下一節 Prompt 重新發布既有私人 Site，再驗證連線。ZIP 安裝實測中，新增 Secret 後未重新部署時，執行環境無法取得金鑰；重新發布後才通過認證。
+5. 回到**同一個 ChatGPT 對話**，只要說 **「設定好了」**。Installation Prompt 已包含後續重新發布及驗證連線的指示，不必再複製另一段 Prompt。ZIP 安裝實測中，新增 Secret 後未重新部署時，執行環境無法取得金鑰；重新發布後才通過認證。
 
 請勿將真實 API Key 貼到 ChatGPT 對話、GitHub、原始碼或截圖。
 
@@ -270,14 +280,7 @@ https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/raw/refs/heads/main/downlo
 
 1. Site 部署後會產生私人 Plugin。若未自動連接，請至 **Plugins → Personal → Created by you**，選擇 Twinkle Hub Bridge 並按 Install / Connect（若有顯示）。
 2. 若工具未出現，請 ChatGPT 協助連接，或開啟新對話。
-3. **Prompt 2：設定 Secret 後重新部署及驗證連線** — 貼上以下 Prompt：
-
-```text
-我已在 Site Settings 設定 TWINKLE_HUB_API_KEY 為 Secret。
-請重新發布既有私人 Site，不要修改原始碼。
-部署完成後，使用該 Site 的 Twinkle Hub Bridge Plugin 執行
-connection_status，不要顯示金鑰，也不要執行資料查詢。
-```
+3. 在步驟 3 回覆 **「設定好了」** 後，ChatGPT 應依原先的 Installation Prompt 自動繼續重新部署及驗證連線。
 
 預期回覆：
 
