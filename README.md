@@ -6,6 +6,16 @@ An unofficial, single-user, dependency-free MCP proxy that lets the owner of a p
 
 This is a community proof of concept, not an official Twinkle Hub or OpenAI product. It is intended for personal use, not a shared public API service.
 
+## Example: live government open data in ChatGPT
+
+Ask: **「Twinkle 一下台北空氣品質」** (Check Taipei air quality using Twinkle).
+
+The screenshot below shows an actual query through the original private Bridge on 2026-12-22. ChatGPT retrieved the Ministry of Environment's AQI dataset (dataset 40448) through Twinkle Hub and visualized the results from seven Taipei monitoring stations. This is a historical demonstration, not a live dashboard. The three data calls charged a total of 5 Twinkle Hub credits.
+
+<img src="docs/images/twinkle-hub-chatgpt-aqi.webp" alt="Actual ChatGPT response to a Twinkle Hub Taipei air quality query on December 22, 2026: AQI 29–47 across seven monitoring stations, with PM2.5 readings and source attribution" width="640">
+
+*實際使用範例：直接在 ChatGPT 說「Twinkle 一下台北空氣品質」，透過 Twinkle Hub 取得環境部資料，由 ChatGPT 整理成圖表。截圖為 2026-12-22 的真實查詢結果，非即時儀表板。本次資料查詢合計消耗 5 Credits。*
+
 ## How it works
 
 ```mermaid
