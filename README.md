@@ -137,7 +137,7 @@ If personal Skills are available in your ChatGPT/Codex account, attach that file
 
 ## Verified installation (2026-12-22)
 
-A fresh deployment was performed from the public v0.1.0 source ([tested source commit](https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/commit/a23acd0eb950104682d89ac22c569c1a12846460)) in the maintainer's ChatGPT account, using a separate, owner-only Site. The original Bridge was not changed.
+A fresh deployment was performed from the public v0.1.0 source ([tested source commit](https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/commit/a23acd0eb950104682d89ac22c569c1a12846460)) in the maintainer's ChatGPT account, using a separate, owner-only Site.
 
 | Verification step | Result |
 | --- | --- |
@@ -249,7 +249,7 @@ API Key 將由我在 Site Settings 的 Environment Variables 裡
 
 ### 實際安裝驗證（2026-12-22）
 
-已從 GitHub v0.1.0 原始碼重建一個獨立的私人 Site，原有 Bridge 不受影響。11 個來源檔案雜湊比對、兩個自動化測試、建置與產物驗證、私人部署、Secret 設定及重新部署、MCP 認證、工具探索／檢查／執行皆通過。
+已從 GitHub v0.1.0 原始碼重建一個獨立的私人 Site。11 個來源檔案雜湊比對、兩個自動化測試、建置與產物驗證、私人部署、Secret 設定及重新部署、MCP 認證、工具探索／檢查／執行皆通過。
 
 實際查詢回傳兩筆資料集：152278「中部科學園區空氣品質數據」、28202「空氣品質監測月值」，執行回應顯示扣除 2 Credits。詳見[英文驗證記錄](#verified-installation-2026-12-22)。
 
