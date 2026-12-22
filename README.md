@@ -105,7 +105,7 @@ The source manifest intentionally has no Site ID. ChatGPT assigns one when it cr
 
    <img src="docs/images/site-environment-variables.webp" alt="Site settings showing private sharing, the Add variable button, TWINKLE_HUB_API_KEY and the enabled Secret toggle" width="900">
 
-5. Reopen or refresh the published Site to check whether the API key is reported as configured. Then run the connection test in Step 4. In the original installation test, saving the Secret was sufficient; no additional deployment was needed.
+5. Return to the conversation and follow Step 4 to republish the existing private Site with the new Secret and verify authentication. In a controlled ZIP installation test, the new Secret was not available to the runtime until the Site was republished.
 
 Never paste your actual API key into a ChatGPT conversation, source code, GitHub, or a screenshot.
 
@@ -117,12 +117,13 @@ Sites generates a private plugin when a Site with the MCP capability is publishe
 2. Select your Twinkle Hub Bridge and choose **Install** or **Connect**, if offered.
 3. If its tools do not appear, ask ChatGPT to help connect the plugin or start a new conversation.
 
-**Prompt 2 — Verify the connection after setting the Secret:** Ask ChatGPT:
+**Prompt 2 — Republish and verify after setting the Secret:** Ask ChatGPT:
 
 ```text
 I have configured TWINKLE_HUB_API_KEY as a Secret in Site Settings.
-Use my Twinkle Hub Bridge to run connection_status.
-Do not reveal the key or run a data query.
+Republish the existing private Site without modifying its source.
+After deployment completes, use its Twinkle Hub Bridge plugin to run
+connection_status. Do not reveal the key or run a data query.
 ```
 
 Expected response:
@@ -131,7 +132,7 @@ Expected response:
 Authenticated Twinkle Hub MCP initialization succeeded.
 ```
 
-The Site's landing page only indicates whether the key has been configured. The connection test verifies that Twinkle Hub authentication succeeds. If it succeeds, no redeployment is necessary. If the runtime still reports a missing Secret after you confirm the saved setting, publish/redeploy the existing private Site without changing its source, then retry. Secret changes may require publishing depending on the hosting configuration; see [OpenAI's Sites documentation](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites).
+The Site's landing page only indicates whether the key has been configured. The connection test verifies that Twinkle Hub authentication succeeds. If the test still reports a missing Secret immediately after publishing, allow a short time for the deployment to take effect, then retry. Secret changes may behave differently across hosting configurations; see [OpenAI's Sites documentation](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites).
 
 ### 5. Start querying
 
@@ -194,7 +195,7 @@ The v0.1.0 source ([tested commit](https://github.com/andrewtsuei/twinkle-hub-mc
 
 The end-to-end test retrieved two air-quality catalog entries (dataset IDs 152278 and 28202) via Twinkle Hub.
 
-The standalone installation ZIP was also extracted and used as the only source for a fresh private Sites deployment on December 22, 2026, without calling the GitHub plugin during the installation. Both tests, build validation and deployment with MCP capability passed. API authentication requires configuring your own Secret.
+The standalone installation ZIP was also extracted and used as the only source for a fresh private Sites deployment on December 22, 2026, without calling the GitHub plugin during the installation. Both tests, build validation and deployment with MCP capability passed. API authentication requires configuring your own Secret. A separate controlled test on the same date confirmed that setting the Secret alone did not enable MCP authentication; republishing the same saved version and allowing it to take effect resolved the issue.
 
 ---
 
@@ -261,7 +262,7 @@ https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/raw/refs/heads/main/downlo
 
    <img src="docs/images/site-environment-variables.webp" alt="Site 設定頁面顯示私人分享、Add variable 按鈕、TWINKLE_HUB_API_KEY 及開啟的 Secret 開關" width="900">
 
-5. 重新開啟或重新整理已部署的 Site，確認畫面顯示「API Key：已設定」，再執行下一節的連線測試。原始安裝實測中，儲存 Secret 後即可使用，無須再次部署。
+5. 回到 ChatGPT 對話，依下一節 Prompt 重新發布既有私人 Site，再驗證連線。ZIP 安裝實測中，新增 Secret 後未重新部署時，執行環境無法取得金鑰；重新發布後才通過認證。
 
 請勿將真實 API Key 貼到 ChatGPT 對話、GitHub、原始碼或截圖。
 
@@ -269,12 +270,13 @@ https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/raw/refs/heads/main/downlo
 
 1. Site 部署後會產生私人 Plugin。若未自動連接，請至 **Plugins → Personal → Created by you**，選擇 Twinkle Hub Bridge 並按 Install / Connect（若有顯示）。
 2. 若工具未出現，請 ChatGPT 協助連接，或開啟新對話。
-3. **Prompt 2：設定 Secret 後驗證 Plugin 連線** — 貼上以下 Prompt：
+3. **Prompt 2：設定 Secret 後重新部署及驗證連線** — 貼上以下 Prompt：
 
 ```text
 我已在 Site Settings 設定 TWINKLE_HUB_API_KEY 為 Secret。
-請使用我的 Twinkle Hub Bridge 執行 connection_status，
-不要顯示金鑰，也不要執行資料查詢。
+請重新發布既有私人 Site，不要修改原始碼。
+部署完成後，使用該 Site 的 Twinkle Hub Bridge Plugin 執行
+connection_status，不要顯示金鑰，也不要執行資料查詢。
 ```
 
 預期回覆：
@@ -283,7 +285,7 @@ https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/raw/refs/heads/main/downlo
 Authenticated Twinkle Hub MCP initialization succeeded.
 ```
 
-認證成功就可以直接開始使用，不需要重新部署。如果已確認 Secret 儲存成功，但執行環境仍回報金鑰尚未設定，再重新發布既有的私人 Site（無須修改原始碼），然後重試。不同 Hosting 環境對 Secret 變更的生效方式可能不同，詳見 [OpenAI Sites 官方說明](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites)。
+認證成功後即可開始使用。如果重新部署完成後仍暫時回報金鑰尚未設定，請稍候再重試連線。不同 Hosting 環境對 Secret 變更的生效方式可能不同，詳見 [OpenAI Sites 官方說明](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites)。
 
 ### 5. 開始查詢
 
@@ -311,7 +313,7 @@ Skill 不包含金鑰，也不會自行部署伺服器；須先連接 Site 產�
 
 ### 實際部署與驗證
 
-v0.1.0 已於 2026-12-22 完成私人 Site 部署、兩項自動化測試、建置與產物驗證、Secret 設定、MCP 認證及實際資料查詢測試。獨立安裝 ZIP 亦已完成解壓縮、兩項自動化測試、建置與 MCP 私人 Site 部署；安裝過程未呼叫 GitHub Plugin。API 認證需要使用者自行設定 Secret。詳見[驗證紀錄](#verification)。
+v0.1.0 已於 2026-12-22 完成私人 Site 部署、兩項自動化測試、建置與產物驗證、Secret 設定、MCP 認證及實際資料查詢測試。獨立安裝 ZIP 亦已完成解壓縮、兩項自動化測試、建置與 MCP 私人 Site 部署；安裝過程未呼叫 GitHub Plugin。API 認證需要使用者自行設定 Secret。同日另一次獨立測試確認：設定 Secret 後未重新發布時認證失敗，重新發布同一個已儲存版本並等待生效後，認證成功。詳見[驗證紀錄](#verification)。
 
 ## License
 
