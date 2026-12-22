@@ -52,18 +52,20 @@ ChatGPT calls the Site-generated plugin. The Bridge authenticates to Twinkle Hub
 
 Choose an installation method:
 
-- **Option A — Install from GitHub:** Open a new ChatGPT conversation and paste the prompt below. This requires ChatGPT to retrieve the repository source, for example using a connected GitHub plugin.
+- **Option A — Install from the public GitHub repository:** Open a new ChatGPT conversation and paste the prompt below. ChatGPT must be able to retrieve the complete source. A connected GitHub plugin is one supported way; direct URL access without the plugin may work depending on the available tools, but has not been verified for this deployment. If ChatGPT cannot obtain the full source, use Option B.
 - **Option B — Install from ZIP (no GitHub account or plugin required):** [Download the installation ZIP](https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/raw/refs/heads/main/downloads/twinkle-hub-mcp-bridge-v0.1.0-install.zip), attach it to a new ChatGPT conversation, and paste the same prompt. Ask ChatGPT to use the attached ZIP instead of fetching GitHub. If necessary, extract the archive and provide the source files with their original directory structure.
 
 The dedicated ZIP includes the Worker, hosting manifest, build and test scripts, optional Skill, MIT license and installation instructions. It excludes screenshots, credentials and Site identity.
 
-```text
-Create and deploy a new private ChatGPT Site using this repository:
-https://github.com/andrewtsuei/twinkle-hub-mcp-bridge
+**Prompt 1 — Install and deploy:**
 
-Use the attached ZIP if present; otherwise read the repository source.
-Reuse the existing
-Worker ESM implementation in worker/index.js.
+```text
+Create and deploy a new private ChatGPT Site named Twinkle Hub Bridge.
+Use the attached installation ZIP if present; otherwise try retrieving the
+complete source from the public repository or the installation ZIP URL below.
+If neither is accessible, ask me to download and attach the ZIP; do not
+recreate the source from incomplete search results.
+Reuse the existing Worker ESM implementation in worker/index.js.
 
 Keep the POST /mcp endpoint and all four MCP tools. Assign the new
 Site's project_id in .openai/hosting.json and retain the mcp capability.
@@ -74,6 +76,12 @@ and npm run validate before deploying.
 Use TWINKLE_HUB_API_KEY as a server-side runtime Secret.
 Do not ask me to paste the key into the conversation or put it in code.
 After deployment, help me connect the Site-generated MCP plugin.
+
+Public repository:
+https://github.com/andrewtsuei/twinkle-hub-mcp-bridge
+
+Installation ZIP:
+https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/raw/refs/heads/main/downloads/twinkle-hub-mcp-bridge-v0.1.0-install.zip
 ```
 
 The source manifest intentionally has no Site ID. ChatGPT assigns one when it creates your Site and deploys the existing source through Sites.
@@ -101,7 +109,7 @@ The source manifest intentionally has no Site ID. ChatGPT assigns one when it cr
 
    The configured status does not confirm upstream authentication. Run the connection test in Step 4.
 
-Copy and paste this prompt after entering the key:
+**Prompt 2 — Redeploy after setting the Secret:** Copy and paste this prompt after entering the key.
 
 ```text
 I have configured TWINKLE_HUB_API_KEY as a Secret in my Site.
@@ -120,7 +128,7 @@ Sites generates a private plugin when a Site with the MCP capability is publishe
 2. Select your Twinkle Hub Bridge and choose **Install** or **Connect**, if offered.
 3. If its tools do not appear, ask ChatGPT to help connect the plugin or start a new conversation.
 
-Ask ChatGPT:
+**Prompt 3 — Verify the connection separately:** Ask ChatGPT:
 
 ```text
 Use my Twinkle Hub Bridge to run connection_status.
@@ -214,18 +222,19 @@ Twinkle Hub MCP Bridge 讓你直接在 ChatGPT 裡查詢台灣政府開放資料
 
 可選擇以下任一方式：
 
-- **方式 A：從 GitHub 安裝** — 開啟 ChatGPT 新對話，直接貼上以下安裝 Prompt。ChatGPT 需能讀取 Repository，例如透過已連接的 GitHub Plugin。
+- **方式 A：從公開 GitHub Repository 安裝** — 開啟 ChatGPT 新對話，直接貼上以下安裝 Prompt。ChatGPT 需能取得完整原始碼，例如透過已連接的 GitHub Plugin。未安裝 GitHub Plugin 時，也可先嘗試直接透過 URL 取得，但此部署方式尚未驗證；若無法取得完整原始碼，請改用方式 B。
 - **方式 B：從 ZIP 安裝（不需要 GitHub 帳號或 Plugin）** — [下載專用安裝 ZIP](https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/raw/refs/heads/main/downloads/twinkle-hub-mcp-bridge-v0.1.0-install.zip)，上傳至 ChatGPT 新對話並貼上同一段 Prompt。請 ChatGPT 優先使用附件中的原始碼，不要重新從 GitHub 取得。如果介面無法讀取 ZIP，請解壓縮後提供原始目錄結構。
 
-```text
-請使用以下 GitHub Repository 的原始碼：
-https://github.com/andrewtsuei/twinkle-hub-mcp-bridge
+**Prompt 1：安裝與部署**
 
-若已提供安裝 ZIP，請優先解壓縮並使用內附原始碼，
-不需要從 GitHub 取得。
+```text
 透過 ChatGPT Sites 建立並部署一個全新的私人 Site，
-命名為 Twinkle Hub Bridge。沿用 worker/index.js 的 Worker ESM、
-POST /mcp 及四個 MCP Tools。
+命名為 Twinkle Hub Bridge。
+若已提供安裝 ZIP，請優先解壓縮並使用內附原始碼；否則請嘗試
+從以下公開 Repository 或安裝 ZIP 連結取得完整原始碼。
+若兩者均無法存取，請引導我下載並上傳 ZIP，
+不要根據不完整的搜尋結果重新生成原始碼。
+沿用 worker/index.js 的 Worker ESM、POST /mcp 及四個 MCP Tools。
 
 在 .openai/hosting.json 設定新 Site 的 project_id，
 並保留 mcp capability。只允許我本人存取，不要公開 Site。
@@ -235,6 +244,12 @@ POST /mcp 及四個 MCP Tools。
 
 API Key 將由我自行設定為 TWINKLE_HUB_API_KEY Secret。
 請勿要求我把金鑰貼到對話或寫入原始碼。
+
+公開 GitHub Repository：
+https://github.com/andrewtsuei/twinkle-hub-mcp-bridge
+
+專用安裝 ZIP：
+https://github.com/andrewtsuei/twinkle-hub-mcp-bridge/raw/refs/heads/main/downloads/twinkle-hub-mcp-bridge-v0.1.0-install.zip
 ```
 
 ### 3. 設定 API Key
@@ -260,6 +275,8 @@ API Key 將由我自行設定為 TWINKLE_HUB_API_KEY Secret。
 
    「已設定」不代表已通過 Twinkle Hub 認證，仍須執行下一節的連線測試。
 
+**Prompt 2：設定 Secret 後重新部署**
+
 ```text
 我已在 Site Settings 設定 TWINKLE_HUB_API_KEY，
 並開啟 Secret。請重新部署此私人 Site 的既有版本，
@@ -274,7 +291,14 @@ API Key 將由我自行設定為 TWINKLE_HUB_API_KEY Secret。
 
 1. Site 部署後會產生私人 Plugin。若未自動連接，請至 **Plugins → Personal → Created by you**，選擇 Twinkle Hub Bridge 並按 Install / Connect（若有顯示）。
 2. 若工具未出現，請 ChatGPT 協助連接，或開啟新對話。
-3. 執行 `connection_status`，預期回覆：
+3. **Prompt 3：單獨驗證 Plugin 連線** — 若需再次驗證連線，請貼上以下 Prompt：
+
+```text
+請使用我的 Twinkle Hub Bridge 執行 connection_status，
+先確認認證成功，不要執行資料查詢。
+```
+
+預期回覆：
 
 ```text
 Authenticated Twinkle Hub MCP initialization succeeded.
